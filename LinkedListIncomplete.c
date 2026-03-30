@@ -10,7 +10,7 @@
  ****************************************************************************/
 
 #include <stdio.h>
-#include <stdlib.h>
+#include <stdlib.h>// required for malloc and free, and NULL
 #include <string.h>
 typedef struct record{
 	char name[20];
@@ -27,6 +27,18 @@ void printLinkedList(Node* pHead);
 int main(int argc, char *argv[])
 {
 	Node *pHead;
+	void printLinkedList(Node* pHead)
+    {
+		//print the records in the list pointed by pHead
+		//Traversal step: start from the head, print the current node, and move to the next node until the end of the list is reached (the next of the end node is NULL).
+      Node *pNode = pHead;
+      while (pNode != NULL){
+        printf("%s %d\n", pNode -> name, pNode -> score); // Added a space for nicer output
+        pNode = pNode -> next; // ← This is the key line that moves to the next node in the list
+      }
+    }
+    return;
+}
 	//create a linked list using the info from record.txt, return the head pointer
     //It is assumed that the info is sorted descently in scores. 
 	pHead = createList("record.txt");
@@ -76,15 +88,6 @@ Node* createList(char fileName[])
  	fclose(fp);
     return pHead;
 
-}
-void printLinkedList(Node* pHead)
-{
-	Node *pNode = pHead;
-	while (pNode != NULL){
-		printf("%s%d\n", pNode -> name, pNode -> score);
-		pNode = _______________;
-	}
-	return;
 }
 Node* insertARecord(Node *pHead)
 {
